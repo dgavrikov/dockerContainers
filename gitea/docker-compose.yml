@@ -1,0 +1,23 @@
+services:
+  gitea-server:
+    image: gitea/gitea:1.26.2
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 500M
+    environment:
+      - GITEA__repository__DEFAULT_BRANCH=master
+    volumes:
+      - ./data/data:/data
+      - ./data/config:/etc/gitea
+      - ./data/etc/timezone:/etc/timezone:ro
+      - ./data/etc/localtime:/etc/localtime:ro
+    ports:
+      - "3000:3000"
+      - "7999:22"
+    networks:
+      - gitea-network
+networks:
+  gitea-network:
+    driver: bridge

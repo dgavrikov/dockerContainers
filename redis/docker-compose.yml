@@ -1,0 +1,15 @@
+services:
+  redis:
+    image: redis:8.6.4-alpine
+    hostname: dev-redis
+    container_name: dev-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 368mb --maxmemory-policy allkeys-lru
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 500M
+    volumes:
+      - ./data:/data

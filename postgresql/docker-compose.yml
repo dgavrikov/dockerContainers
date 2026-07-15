@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:17.10-trixie
+    hostname: dev-postgres
+    container_name: dev-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pgadmin
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data/
+      POSTGRES_INITDB_ARGS: "--data-checksums --locale-provider=icu --icu-locale=ru-RU"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - postgres-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 500M
+networks:
+  postgres-network:
+    driver: bridge
