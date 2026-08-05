@@ -1,0 +1,18 @@
+services:
+  wiki:
+    image: requarks/wiki:2.5
+    container_name: wiki
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 500M
+
+    environment:
+      - DB_TYPE=sqlite
+      - DB_FILEPATH=/wiki/data/db.sqlite
+      - PORT=3000
+    volumes:
+      - ./data/wiki:/wiki/data
+    ports:
+      - "3080:3000"
