@@ -10,6 +10,7 @@ services:
       CLUSTER_ID: "5L6g3nShT-eMCtK--X86sw"
       KAFKA_NUM_PARTITIONS: '1'
       KAFKA_OFFSETS_TOPIC_NUM_PARTITIONS: '1'
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: '1'
       KAFKA_PROCESS_ROLES: 'broker,controller'
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT'
       KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093'
@@ -19,7 +20,6 @@ services:
       # Ограничиваем аппетит Java машины внутри Kafka
       KAFKA_HEAP_OPTS: "-Xmx512M -Xms512M"
       KAFKA_LOG_DIRS: '/var/lib/kafka/data'
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: '1'
       KAFKA_LOG_RETENTION_MS: '600000' # 10 мин
       KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: '180000' # 3 мин
     volumes:
@@ -29,7 +29,7 @@ services:
       resources:
         limits:
           cpus: '1.5'
-          memory: 1500M
+          memory: 1024M
     networks:
       - kafka-network
 networks:
