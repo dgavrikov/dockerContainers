@@ -1,7 +1,7 @@
 services:
   # Kafka в режиме KRaft (без тяжелого Zookeeper)
   kafka:
-    image: apache/kafka:4.3.0
+    image: apache/kafka:4.3.1
     hostname: dev-kafka
     ports:
       - "9092:9092"
